@@ -320,7 +320,23 @@ test("query skill and server leads answer from listing text", () => {
   const stripeLead = skillPageLead("stripe-docs", "en") || "";
   assert.match(stripeLead, /Stripe CLI/);
   assert.match(stripeLead, /not a Stripe MCP server/);
-  assert.match(skillPageLead("expo-native-ui", "en") || "", /native iOS and Android/);
+  const expoLead = skillPageLead("expo-native-ui", "en") || "";
+  assert.match(expoLead, /Apple HIG on iOS/);
+  assert.match(expoLead, /Material Design 3 on Android/);
+  assert.match(expoLead, /@expo\/ui/);
+  assert.match(expoLead, /SDK 56\+/);
+  assert.match(expoLead, /not an MCP server/);
+  assert.ok(expoLead.length <= 155, expoLead);
+  const cloudflareOne = skillPageTitle("cloudflare-one", "Cloudflare One", "en");
+  assert.ok(cloudflareOne.length <= 60, cloudflareOne);
+  assert.match(cloudflareOne, /Cloudflare One/);
+  assert.match(cloudflareOne, /Zero Trust/);
+  const cloudflareLead = skillPageLead("cloudflare-one", "en") || "";
+  assert.match(cloudflareLead, /Zero Trust and SASE/);
+  assert.match(cloudflareLead, /remotely managed tunnels/);
+  assert.match(cloudflareLead, /not an MCP server/);
+  assert.doesNotMatch(cloudflareLead, /managed service/i);
+  assert.ok(cloudflareLead.length <= 155, cloudflareLead);
   assert.match(skillPageLead("spec-driven-development", "en") || "", /before code/);
   assert.match(skillPageLead("docx", "en") || "", /\.docx/);
   assert.match(skillPageLead("frameworks-on-cloudflare", "en") || "", /Cloudflare Workers/);
@@ -358,7 +374,45 @@ test("query skill and server leads answer from listing text", () => {
   assert.match(contrast, /stdio/);
   assert.match(contrast, /FIRECRAWL_API_KEY versus TAVILY_API_KEY/);
   assert.match(contrast, /summaries are not the same/);
-  assert.equal(banned.test(`${stripeLead} ${so} ${gate} ${fin} ${contrast}`), false);
+  const clipTitle = serverPageTitle("j-acks0n", "mcp", "Clip Studio MCP", "en");
+  assert.ok(clipTitle.length <= 60, clipTitle);
+  assert.match(clipTitle, /Clip Studio MCP/);
+  assert.match(clipTitle, /MCP/);
+  assert.doesNotMatch(clipTitle, /Paint/);
+  const clip = serverPageLead({ owner: "j-acks0n", slug: "mcp", locale: "en", command: "https://clipstudio.ai/api/mcp" }) || "";
+  assert.equal(serverPageDescription("j-acks0n", "mcp", "en"), clip);
+  assert.match(clip, /https:\/\/clipstudio\.ai\/api\/mcp/);
+  assert.match(clip, /Streamable HTTP, OAuth/);
+  assert.match(clip, /same plan as clipstudio\.ai/);
+  assert.match(clip, /JustMCP has not run it/);
+  assert.doesNotMatch(clip, /Paint/);
+  assert.ok(clip.length <= 155, clip);
+  const affTitle = serverPageTitle("bobberrisford", "affiliate-networks-mcp", "Affiliate Networks MCP", "en");
+  assert.ok(affTitle.length <= 60, affTitle);
+  assert.match(affTitle, /Affiliate Networks MCP/);
+  const aff =
+    serverPageLead({
+      owner: "bobberrisford",
+      slug: "affiliate-networks-mcp",
+      locale: "en",
+      command: "npx -y affiliate-networks-mcp",
+    }) || "";
+  assert.equal(serverPageDescription("bobberrisford", "affiliate-networks-mcp", "en"), aff);
+  assert.match(aff, /npx -y affiliate-networks-mcp/);
+  assert.match(aff, /stdio/);
+  assert.match(aff, /Bring your own keys/);
+  assert.match(aff, /experimental/);
+  assert.ok(aff.length <= 155, aff);
+  const zhExpo = skillPageDescription("expo-native-ui", "按 iOS 和 Android 的原生习惯做 Expo 界面。", "zh");
+  const zhCloudflare = skillPageDescription("cloudflare-one", "配置或检查一套 Cloudflare One 零信任部署。", "zh");
+  assert.match(zhExpo, /Apple HIG/);
+  assert.match(zhExpo, /不是 MCP 服务器/);
+  assert.ok(zhExpo.length <= 155, zhExpo);
+  assert.match(zhCloudflare, /零信任/);
+  assert.match(zhCloudflare, /远程托管的 Tunnel/);
+  assert.doesNotMatch(zhCloudflare, /托管服务/);
+  assert.ok(zhCloudflare.length <= 155, zhCloudflare);
+  assert.equal(banned.test(`${stripeLead} ${so} ${gate} ${fin} ${contrast} ${clip} ${aff} ${expoLead} ${cloudflareLead} ${zhExpo} ${zhCloudflare}`), false);
 });
 
 test("site schema names Just MCP", () => {

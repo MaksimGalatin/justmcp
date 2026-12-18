@@ -15,7 +15,7 @@ import {
   displaySummary,
   listedServerCount,
 } from "../lib/load.ts";
-import { allMcpPath, categoryPath, collectionPath, serverPath, withLocale } from "../lib/paths.ts";
+import { allMcpPath, categoryPath, collectionPath, serverPath, submitDirectoriesPath, withLocale } from "../lib/paths.ts";
 import { FEED_PATH } from "../lib/digest.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import { homeTitle } from "../lib/titles.ts";
@@ -269,6 +269,8 @@ const jsonLd = compactJsonLd([
       <li><a href={withLocale(locale, "/skills/")}>Skills</a></li>
       <li><a href={withLocale(locale, "/for/")}>{zh ? "按客户端和任务" : "By client and task"}</a></li>
       <li><a href={withLocale(locale, "/tools/mcp-config-generator/")}>{zh ? "MCP 配置生成器" : "MCP config generator"}</a></li>
+      <li><a href={withLocale(locale, "/what-is-mcp/")}>{zh ? "什么是 MCP 服务器" : "What is an MCP server?"}</a></li>
+      <li><a href={submitDirectoriesPath()}>{zh ? "去哪提交 MCP（英文）" : "Where to submit an MCP server"}</a></li>
     </ul>
   </section>
 

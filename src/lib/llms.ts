@@ -41,6 +41,7 @@ ${link("Compare", absolute("/compare/"), "Two listings side by side: auth, trans
 ${link("Alternatives", absolute("/alternatives/"), "Other listings for the same kind of task.")}
 ${link("Skills", absolute("/skills/"), "Standalone agent skills: a SKILL.md folder you install into a client. Separate from MCP servers.")}
 ${link("What is an MCP server?", `${site.url}/what-is-mcp/`, "How a client and a server divide the work, and what a JustMCP listing is.")}
+${link("MCP config generator", `${site.url}/tools/mcp-config-generator/`, "Build a client config from a listing's install fields. It does not call the server.")}
 ${link("Search", `${site.url}/search/`, "Keyword search. This URL is noindex; use it, do not cite it as a listing.")}
 
 ## By Task

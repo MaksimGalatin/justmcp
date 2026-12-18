@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { compactJsonLd, faqJsonLd } from "../lib/jsonld.ts";
-import { guidePath, withLocale } from "../lib/paths.ts";
+import { guidePath, submitDirectoriesPath, withLocale } from "../lib/paths.ts";
 import { alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
 import type { Locale } from "../site.config.ts";
 
@@ -83,6 +83,10 @@ const faqs = zh
     <a href={guidePath(locale, "cursor")}>Cursor</a>
     {" · "}
     <a href={guidePath(locale, "codex")}>Codex</a>
+    {" · "}
+    <a href={withLocale(locale, "/tools/mcp-config-generator/")}>{zh ? "MCP 配置生成器" : "MCP config generator"}</a>
+    {" · "}
+    <a href={submitDirectoriesPath()}>{zh ? "去哪提交 MCP（英文）" : "Where to submit an MCP server"}</a>
   </p>
   <h2>{zh ? "常见问题" : "Questions"}</h2>
   {faqs.map((item) => (

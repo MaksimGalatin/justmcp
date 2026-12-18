@@ -127,6 +127,16 @@ const EN_QUERY_TITLES: Record<string, { titles: string[]; description?: string }
     titles: [`OnMusic Songwriter MCP (Free, No Sign-in)${BRAND}`],
     description: SONGWRITER_LEAD,
   },
+  "j-acks0n/mcp": {
+    titles: [`Clip Studio MCP: Hosted Video Tools${BRAND}`],
+    description:
+      "Clip Studio MCP is hosted at https://clipstudio.ai/api/mcp (Streamable HTTP, OAuth), on the same plan as clipstudio.ai. JustMCP has not run it.",
+  },
+  "bobberrisford/affiliate-networks-mcp": {
+    titles: [`Affiliate Networks MCP: Bring Your Keys${BRAND}`],
+    description:
+      "Affiliate Networks MCP reports affiliate networks over stdio: npx -y affiliate-networks-mcp. Bring your own keys. Most adapters are experimental.",
+  },
 };
 
 const ZH_SERVER_QUERY: Record<string, string> = {
@@ -219,7 +229,8 @@ const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string
   },
   "expo-native-ui": {
     title: `Expo Native UI：原生 iOS 与 Android 界面${BRAND}`,
-    describe: () => "Expo Native UI 是一份 Agent Skill，用来按 iOS 和 Android 的原生习惯做 Expo 界面。它不是 MCP 服务器。",
+    describe: () =>
+      "Expo Native UI 是一份 Agent Skill，按 Apple HIG（iOS）和 Material Design 3（Android）做界面，并写了 SF Symbols 与 @expo/ui。它不是 MCP 服务器。",
   },
   "spec-driven-development": {
     title: `Spec-Driven Development：先写规格再写代码${BRAND}`,
@@ -232,6 +243,11 @@ const ZH_SKILL_QUERY: Record<string, { title: string; describe: (summary: string
   "frameworks-on-cloudflare": {
     title: `Cloudflare Workers 框架 Skill${BRAND}`,
     describe: () => "Frameworks on Cloudflare 是一份 Agent Skill，把 Web 框架部署到 Cloudflare Workers。它不是 MCP 服务器。",
+  },
+  "cloudflare-one": {
+    title: `Cloudflare One：零信任与 SASE 部署${BRAND}`,
+    describe: () =>
+      "Cloudflare One 是一份 Agent Skill，用来设计或复查零信任与 SASE 部署，包括 Access、Gateway 和远程托管的 Tunnel。它不是 MCP 服务器。",
   },
 };
 
@@ -262,9 +278,9 @@ const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> 
       "Stripe docs is an Agent Skill that looks up Stripe documentation with the Stripe CLI. It is not a Stripe MCP server.",
   },
   "expo-native-ui": {
-    titles: [`Expo Native UI Agent Skill${BRAND}`],
+    titles: [`Expo Native UI: HIG, SF Symbols, Expo UI${BRAND}`],
     description:
-      "Expo Native UI is an Agent Skill for Expo screens that follow native iOS and Android patterns. It is not an MCP server.",
+      "Expo Native UI is an Agent Skill: Apple HIG on iOS, Material Design 3 on Android, SF Symbols, and @expo/ui in Expo Go on SDK 56+. It is not an MCP server.",
   },
   "spec-driven-development": {
     titles: [`Spec-Driven Development for AI Agents${BRAND}`],
@@ -276,6 +292,11 @@ const EN_SKILL_QUERY: Record<string, { titles: string[]; description: string }> 
     description:
       "The DOCX skill creates, reads, and edits Word documents (.docx and .dotx). It is an Agent Skill, not a DOCX MCP server.",
   },
+  "cloudflare-one": {
+    titles: [`Cloudflare One Skill: Zero Trust & SASE${BRAND}`],
+    description:
+      "Cloudflare One is an Agent Skill for Zero Trust and SASE, including Access, Gateway, and remotely managed tunnels. It is not an MCP server.",
+  },
 };
 
 const EN_SKILL_HEADING: Record<string, string> = {
@@ -286,6 +307,7 @@ const EN_SKILL_HEADING: Record<string, string> = {
   "spec-driven-development": "Spec-driven development for AI agents",
   docx: "DOCX skill for Word documents",
   "frameworks-on-cloudflare": "Frameworks on Cloudflare Workers",
+  "cloudflare-one": "Cloudflare One Zero Trust and SASE",
 };
 
 const ZH_SKILL_HEADING: Record<string, string> = {
@@ -296,6 +318,7 @@ const ZH_SKILL_HEADING: Record<string, string> = {
   "spec-driven-development": "Spec-driven development：先写规格",
   docx: "DOCX Skill：Word 文档",
   "frameworks-on-cloudflare": "Cloudflare Workers 上的框架",
+  "cloudflare-one": "Cloudflare One：零信任与 SASE",
 };
 
 export function skillPageTitle(slug: string, name: string, locale: "en" | "zh"): string {
@@ -342,6 +365,7 @@ const SKILL_LEADS = new Set([
   "spec-driven-development",
   "docx",
   "frameworks-on-cloudflare",
+  "cloudflare-one",
 ]);
 
 /** First paragraph for a skill page when the summary alone does not answer the query. */
@@ -377,6 +401,12 @@ export function serverPageLead(input: {
     return `FinVector searches SEC filings by meaning and cites each result on sec.gov. Connect at ${command}. It does not mention Finviz.`;
   }
   if (id === "onkasolutions/songwriter" && input.locale === "en") return SONGWRITER_LEAD;
+  if (id === "j-acks0n/mcp" && input.locale === "en") {
+    return `Clip Studio MCP is hosted at ${command} (Streamable HTTP, OAuth), on the same plan as clipstudio.ai. JustMCP has not run it.`;
+  }
+  if (id === "bobberrisford/affiliate-networks-mcp" && input.locale === "en") {
+    return `Affiliate Networks MCP reports affiliate networks over stdio: ${command}. Bring your own keys. Most adapters are experimental.`;
+  }
   return undefined;
 }
 

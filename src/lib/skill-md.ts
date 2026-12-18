@@ -28,6 +28,19 @@ function stripFrontmatter(markdown: string): string {
   return markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
 }
 
+/**
+ * True when a SKILL.md is English. A Chinese source has a large share of Han
+ * characters and stays inline on the Chinese page. A few Han characters in an
+ * otherwise English file do not make that file a Chinese document.
+ */
+export function skillDocumentIsEnglish(markdown: string): boolean {
+  const body = stripFrontmatter(markdown);
+  const cjk = body.match(/[\u4e00-\u9fff]/g)?.length ?? 0;
+  if (cjk === 0) return true;
+  const latin = body.match(/[A-Za-z]/g)?.length ?? 0;
+  return cjk / (cjk + latin) < 0.08;
+}
+
 function cleanOutlineHeading(raw: string): string {
   return raw
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
