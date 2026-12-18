@@ -1,0 +1,29 @@
+---
+name: fresh-doc-audit
+license: MIT
+context: fork
+description: Use as a pre-completion check after creating or rewriting evergreen documentation or instructions such as SKILL.md, AGENTS.md, CLAUDE.md, README, or docs/, after edits that add, change, or remove what they tell a reader to do or expect (procedures, rules, contracts, or descriptions of fields, statuses, and commands), and on explicit documentation review requests. Audits in an isolated context with no conversation history (first-time reader) to detect negative references to nonexistent features, delta phrasing tied to prior versions or chat history, rejected rationale inside procedural docs, and duplication or contradiction with schemas and scripts. Triggers on "first-time reader review", "present-tense check", "doc audit", "fresh-doc-audit", "初見読者レビュー", "現在形チェック", "ドキュメント監査", etc. Do not use for code-only edits, simple Q&A, updating history files such as CHANGELOG, or small edits that keep the meaning unchanged, such as typo, formatting, or link fixes.
+---
+
+# First-Time Reader / State-Only Audit
+
+Run as a pre-completion check after creating or rewriting evergreen documentation or instructions, after edits that add, change, or remove what they tell a reader to do or expect (procedures, rules, contracts, or descriptions of fields, statuses, and commands), and when a documentation audit is requested. In these edits, the editor's knowledge of the conversation and prior versions hides gaps that a first-time reader runs into. Small edits that keep the meaning unchanged, such as typo, formatting, or link fixes, are complete without this audit; a rewrite takes this audit even when its meaning stays the same. To physically cut off the editing session's conversation history (the curse of knowledge), launch in a **read-only isolated context (subagent)** (in Claude Code via `context: fork`; in Codex and other harnesses as a read-only isolated task without passing conversation history). This skill itself does not edit files; it reads only the target files and their references (templates, scripts, actual code) and returns an audit report; the caller fixes any findings before reporting completion.
+
+## Audit Scope and Assumptions
+
+- **In scope:** Evergreen documentation that first-time human or AI readers treat as current specification, such as `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `README*`, `docs/`, and code comments.
+- **Out of scope (legitimate places for history and rejected rationale):** `CHANGELOG*`, ADRs / decision records, commit history, and PR descriptions.
+
+## Audit Procedure
+
+1. **Automated scan (candidate extraction):**
+   - Run `scripts/scan_delta.sh <target-path...>` relative to this skill's directory to surface candidates for delta phrasing and negative references to removed features in Markdown (`*.md`) files (`CHANGELOG*.md` is excluded by default; use `--exclude <glob>` for extra exclusions or `--all` to scan everything, and inspect code comments directly in step 2). If the exit code is non-zero, report an unrunnable audit state (e.g., bad path).
+2. **Close reading as a first-time reader (4 angles):**
+   Read the target files along with any referenced templates (`assets/`), check scripts (`scripts/`), and actual code, and inspect:
+   - **Angle 1 (Negative references to nonexistent elements):** Does the text name and negate fields or steps that do not exist in templates, scripts, or code?
+   - **Angle 2 (Delta phrasing tied to conversation history or prior versions):** Are there expressions written as diffs from a past state rather than current behavior, leaving first-time readers unable to fill in the missing premise?
+   - **Angle 3 (Rejected rationale inside procedural docs):** Do files specifying execution steps or output contracts (`SKILL.md`, etc.) include rationales or apologies for unchosen options? (Isolate rejected rationale in design decision records or commit history.)
+   - **Angle 4 (Duplication or contradiction with primary sources):** Does any text duplicate or contradict field names, statuses, or exit codes defined and enforced by templates or check scripts?
+3. **Report output format:**
+   - If there are no findings, concisely return `CLEAN` and the list of audited files.
+   - If there are findings, include for each item: **File path and line number**, **Quoted passage**, **Angle (1–4)**, **Impact on a first-time reader / AI**, and **Concrete rewrite (or deletion) in affirmative present tense**.

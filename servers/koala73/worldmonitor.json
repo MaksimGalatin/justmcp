@@ -1,0 +1,25 @@
+{
+  "name": "World Monitor",
+  "name_zh": "World Monitor",
+  "repo": "https://github.com/koala73/worldmonitor",
+  "summary_en": "Read geopolitics, shipping, and market snapshots from the World Monitor remote MCP.",
+  "summary_zh": "从 World Monitor 的远程 MCP 读取地缘、航运和行情快照。",
+  "description_en": "The README lists a Streamable HTTP MCP on worldmonitor.app. tools/list is public. tools/call needs OAuth or an X-WorldMonitor-Key header. The repository license is AGPL-3.0. JustMCP has not run this server.",
+  "description_zh": "README 列出 worldmonitor.app 上的 Streamable HTTP MCP。tools/list 公开。tools/call 需要 OAuth 或 X-WorldMonitor-Key 请求头。仓库许可证是 AGPL-3.0。本目录没有运行过这个服务器。",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "read a country risk snapshot",
+    "check a shipping chokepoint"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://worldmonitor.app/mcp"
+  },
+  "license": "AGPL-3.0",
+  "docs_url": "https://github.com/koala73/worldmonitor",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-18"
+}

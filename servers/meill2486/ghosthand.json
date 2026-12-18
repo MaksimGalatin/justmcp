@@ -1,0 +1,36 @@
+{
+  "name": "Ghosthand",
+  "name_zh": "Ghosthand",
+  "repo": "https://github.com/Meill2486/ghosthand",
+  "summary_en": "Run commands on a remote Linux host or local WSL from a stdio MCP server.",
+  "summary_zh": "用 stdio MCP 在远程 Linux 或本机 WSL 上执行命令。",
+  "description_en": "The README's MCP block launches server.py with the checkout's virtualenv Python and the project folder as the working directory. Settings load from .ghosthand.env in that folder. pip install -e . is the documented install from this repository. JustMCP has not run this server.",
+  "description_zh": "README 的 MCP 配置用检出目录里的虚拟环境 Python 启动 server.py，工作目录是项目文件夹。配置从该目录的 .ghosthand.env 读取。文档中的安装方式是在这个仓库里 pip install -e .。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "run a remote shell command",
+    "search files over SSH"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "python",
+    "args": [
+      "server.py"
+    ]
+  },
+  "limits_en": [
+    "JustMCP has not run this server.",
+    "The PyPI project named ghosthand is a different desktop-control server. This listing is the SSH toolkit."
+  ],
+  "limits_zh": [
+    "本目录没有运行过这个服务器。",
+    "PyPI 上名为 ghosthand 的项目是另一个桌面控制服务器。本条是 SSH 工具包。"
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/Meill2486/ghosthand",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-18"
+}

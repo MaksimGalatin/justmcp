@@ -2446,7 +2446,7 @@
     "owner": "augmentevzero",
     "slug": "fabric-verify",
     "name": "Fabric Verify",
-    "repo": "https://github.com/AugmentEVzero/fabric-verify-mcp",
+    "repo": "https://github.com/AugmentEV/fabric-verify-mcp",
     "summary_en": "Read Fabric Verify output: signed, publicly logged records of what your AI agent did, with proofs anyone can check.",
     "description_en": "Fabric Verify is a community MCP server from the official MCP Registry. The registry says it covers signed, publicly logged records of what your AI agent did, with proofs anyone can check. JustMCP has not run it. Use the install snippet on this page, then read the repository before you trust a result.",
     "categories": [
@@ -2508,7 +2508,7 @@
     "logo_source": "https://augmentev.com/apple-touch-icon.png",
     "registry_updated": "2026-11-10T15:03:19.47801Z",
     "readme_excerpt": "Give your AI agent a tamper-evident record of what it did.",
-    "readme_url": "https://github.com/AugmentEVzero/fabric-verify-mcp#readme"
+    "readme_url": "https://github.com/AugmentEV/fabric-verify-mcp#readme"
   },
   {
     "owner": "auralogs-ai",

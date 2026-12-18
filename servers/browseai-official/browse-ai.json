@@ -1,0 +1,34 @@
+{
+  "name": "Browse AI",
+  "name_zh": "Browse AI",
+  "repo": "https://github.com/BrowseAI-Official/BrowseAI-Plugin",
+  "summary_en": "Run a Browse AI robot and read the structured rows it extracted.",
+  "summary_zh": "运行 Browse AI 机器人，并读取它抽出的结构化结果。",
+  "description_en": "mcp_config.json and the registry entry ai.browse/browse-ai point at a hosted Streamable HTTP endpoint. The README also documents a plugin install for coding agents. Running a robot can spend the signed-in workspace's credits. JustMCP has not run this server.",
+  "description_zh": "mcp_config.json 和注册项 ai.browse/browse-ai 指向托管的 Streamable HTTP 端点。README 也为编程 Agent 写了插件安装。运行机器人会消耗已登录工作区的额度。本目录没有运行过这个服务器。",
+  "categories": [
+    "search-scraping"
+  ],
+  "tasks": [
+    "run a website robot",
+    "read extracted rows"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://mcp.browse.ai/mcp"
+  },
+  "example_prompts": [
+    "Extract product names and prices from this category page.",
+    "Monitor this pricing page each morning and report what changed."
+  ],
+  "example_prompts_zh": [
+    "从这个分类页抽出产品名称和价格。",
+    "每天早上查看这个定价页，并报告变化。"
+  ],
+  "registry_name": "ai.browse/browse-ai",
+  "license": "MIT",
+  "docs_url": "https://github.com/BrowseAI-Official/BrowseAI-Plugin",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-18"
+}

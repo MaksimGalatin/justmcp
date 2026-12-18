@@ -1,0 +1,32 @@
+{
+  "name": "evalvcr",
+  "name_zh": "evalvcr",
+  "repo": "https://github.com/evalvcr/evalvcr",
+  "summary_en": "Inspect and scrub-check local evalvcr cassettes over stdio.",
+  "summary_zh": "通过 stdio 检查并做清洗核对本地 evalvcr 录像带。",
+  "description_en": "The CLI help starts this server with npx evalvcr mcp. It reads cassettes on the local machine. evalvcr run replays recorded agent runs and is a different command. Registry name io.github.evalvcr/evalvcr. JustMCP has not run this server.",
+  "description_zh": "CLI 帮助用 npx evalvcr mcp 启动这个服务器。它读取本机的录像带。evalvcr run 用来回放已录下的 Agent 运行，是另一条命令。注册名是 io.github.evalvcr/evalvcr。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "inspect an eval cassette",
+    "scrub-check a cassette"
+  ],
+  "transport": "stdio",
+  "install": {
+    "npm": "evalvcr",
+    "command": "npx",
+    "args": [
+      "-y",
+      "evalvcr",
+      "mcp"
+    ]
+  },
+  "registry_name": "io.github.evalvcr/evalvcr",
+  "license": "MIT",
+  "docs_url": "https://github.com/evalvcr/evalvcr",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-18"
+}

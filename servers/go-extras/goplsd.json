@@ -1,0 +1,31 @@
+{
+  "name": "goplsd",
+  "name_zh": "goplsd",
+  "repo": "https://github.com/go-extras/goplsd",
+  "summary_en": "Look up Go definitions and references through one shared gopls index.",
+  "summary_zh": "通过一个共享的 gopls 索引查询 Go 的定义和引用。",
+  "description_en": "The README registers the indexed MCP as goplsd mcp --indexed --profile index after unpacking a release binary and starting goplsd serve. Plain goplsd mcp exposes the gopls tool set instead. JustMCP has not run this server.",
+  "description_zh": "README 在解压发行版二进制并启动 goplsd serve 之后，用 goplsd mcp --indexed --profile index 注册索引 MCP。不带该参数的 goplsd mcp 则提供 gopls 工具集。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "find a Go definition",
+    "find Go references"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "goplsd",
+    "args": [
+      "mcp",
+      "--indexed",
+      "--profile",
+      "index"
+    ]
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/go-extras/goplsd",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-18"
+}

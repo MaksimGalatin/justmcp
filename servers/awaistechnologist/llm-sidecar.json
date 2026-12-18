@@ -1,0 +1,33 @@
+{
+  "name": "llm-sidecar",
+  "name_zh": "llm-sidecar",
+  "repo": "https://github.com/awaistechnologist/llm-sidecar",
+  "summary_en": "Search the web, answer with citations, and check claims through a local MCP process.",
+  "summary_zh": "在本机用 MCP 做网页搜索、带出处的回答，并核对说法。",
+  "description_en": "The README starts the MCP with uvx --from llm-sidecar llm-sidecar-mcp, or with llm-sidecar-mcp after pipx install llm-sidecar. The PyPI package is llm-sidecar. It can use a local Ollama model or an OpenRouter key. JustMCP has not run this server.",
+  "description_zh": "README 用 uvx --from llm-sidecar llm-sidecar-mcp 启动，装好后也可以直接运行 llm-sidecar-mcp。PyPI 包名是 llm-sidecar。可以用本机 Ollama，或填写 OpenRouter 密钥。本目录没有运行过这个服务器。",
+  "categories": [
+    "search-scraping",
+    "research-knowledge"
+  ],
+  "tasks": [
+    "search the web",
+    "answer with citations",
+    "check a claim"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "llm-sidecar",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "llm-sidecar",
+      "llm-sidecar-mcp"
+    ]
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/awaistechnologist/llm-sidecar",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-18"
+}
