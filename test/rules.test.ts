@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { classifyGithubResponse } from "../scripts/lib/github.mjs";
 import { checkLinks, checkSummary, findDuplicates } from "../scripts/lib/rules.mjs";
+import { qualityTier } from "../src/lib/quality.ts";
 
 test("a GitHub 404 is not a rate limit", () => {
   assert.equal(classifyGithubResponse({ status: 404, remaining: "50", message: "Not Found" }), "not_found");
@@ -29,6 +31,21 @@ test("spammy and off-site links fail, repository links pass", () => {
   assert.ok(checkLinks({ ...listing, description_en: "Go to https://bit.ly/deal" }).length > 0);
   assert.ok(checkLinks({ ...listing, description_en: "https://shop.example.com/?utm_source=x" }).length > 0);
   assert.ok(checkLinks({ ...listing, summary_en: "Buy via https://amzn.to/abc now please." }).length > 0);
+});
+
+test("radar-agent-tools stays listed but not indexed after its repository disappeared", () => {
+  const data = JSON.parse(readFileSync("servers/radarbg/radar-agent-tools.json", "utf8"));
+  assert.equal(data.status, "deprecated");
+  assert.equal(data.thin, true);
+  assert.equal(data.repo, "https://github.com/Radarbg/radar-mcp-server");
+  assert.equal(qualityTier(data), "L0");
+  assert.equal(Object.hasOwn(data, "license"), false);
+  const text = `${data.summary_en}\n${data.description_en}`;
+  assert.doesNotMatch(text, /MIT/);
+  assert.match(data.description_en, /404/);
+  assert.match(data.description_en, /answered an MCP initialize request/);
+  assert.equal(checkSummary(data.summary_en, "en").length, 0);
+  assert.deepEqual(checkLinks(data), []);
 });
 
 test("duplicates are caught on repo, npm, and registry name", () => {

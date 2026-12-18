@@ -1,8 +1,8 @@
 {
   "name": "radar-agent-tools",
   "repo": "https://github.com/Radarbg/radar-mcp-server",
-  "summary_en": "Query 1,105 B2B, EU compliance and crypto data tools over a hosted HTTP MCP server.",
-  "description_en": "Radar Agent Tools is a hosted Streamable HTTP MCP server at https://radarbg.com/mcp with 1,105 deterministic, read-only tools for B2B KYB and sanctions checks, EU VAT/VIES validation, EU e-invoices (XRechnung/Peppol), HS tariff codes, SEC EDGAR filings, clinical trials, OSV vulnerabilities, domain/SSL/email-auth checks, Polymarket vs Kalshi arbitrage, Base anti-honeypot DEX pools, and live SERP and contact enrichment. It also exposes 1,165 pay-per-call x402 v2 routes ($0.001-$0.08 USDC on Base, Arbitrum, Polygon, Avalanche, Solana) whose unpaid requests answer HTTP 402 with terms. Free MCP tier, optional X-API-Key, or a 100-call trial key. Official MCP Registry id: com.radarbg/radar-tools. Source is MIT licensed.",
+  "summary_en": "Hosted MCP endpoint. The public GitHub repository was not found, so this listing is deprecated.",
+  "description_en": "The listing points at https://github.com/Radarbg/radar-mcp-server. GitHub returns 404 for that repository, and the user Radarbg has no public repositories. Registry record com.radarbg/radar-tools version 1.2.0 still names that repository. On 18 December 2026, https://radarbg.com/mcp answered an MCP initialize request. This listing is deprecated because the public source is gone.",
   "categories": [
     "finance-crypto",
     "developer-tools"
@@ -20,7 +20,7 @@
   },
   "docs_url": "https://radarbg.com/mcp",
   "registry_name": "com.radarbg/radar-tools",
-  "status": "active",
-  "added": "2026-12-17",
-  "license": "MIT"
+  "thin": true,
+  "status": "deprecated",
+  "added": "2026-12-17"
 }
