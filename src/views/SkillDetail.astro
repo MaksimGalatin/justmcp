@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { skillDocument } from "../data/skill-docs.ts";
 import { SKILLS, type Skill } from "../data/skills.ts";
-import { renderSkillMarkdown, skillOutline, skillTreeUrl } from "../lib/skill-md.ts";
+import { renderSkillMarkdown, skillDocumentIsEnglish, skillOutline, skillTreeUrl } from "../lib/skill-md.ts";
 import { compactJsonLd, faqJsonLd, howToJsonLd, sourceCodeJsonLd } from "../lib/jsonld.ts";
 import WorktreeAnswer from "../components/WorktreeAnswer.astro";
 import ReactPractices from "../components/ReactPractices.astro";
@@ -85,7 +85,7 @@ const stripeServer = relatedMcp.find((item) => item.owner === "stripe" && item.s
 const showStripeCallout = skill.slug === "stripe-docs" && Boolean(stripeServer);
 const reactPage = skill.slug === "react-best-practices";
 const specPage = skill.slug === "spec-driven-development";
-const embedEnglishDoc = !(zh && (reactPage || Boolean(worktree)));
+const embedEnglishDoc = !(zh && skillDocumentIsEnglish(markdown));
 const specCases = specPage ? specUseCases(locale) : [];
 const specSiblings = specPage ? SPEC_RELATED.filter((slug) => slug !== skill.slug && SKILLS.some((item) => item.slug === slug)) : [];
 const stripeSiblings = showStripeCallout
@@ -350,9 +350,7 @@ const hubLinks = hubsForSkill(skill);
           ? zh
             ? "下文是仓库中的 SKILL.md，未改写。"
             : "The text below is the SKILL.md from the repository, unchanged."
-          : zh
-            ? "上面是中文规则。仓库里的英文 SKILL.md 全文在英文页。"
-            : "The text below is the SKILL.md from the repository, unchanged."}
+          : "仓库中的 SKILL.md 是英文，本页不重复全文。摘要、结构和安装命令在上面。英文页与 GitHub 原文："}
         {" "}
         <a href={skill.source_url}>{skill.path}</a>
         {!embedEnglishDoc && (
@@ -363,7 +361,7 @@ const hubLinks = hubsForSkill(skill);
         )}
       </p>
       {embedEnglishDoc && (
-        <div lang={zh ? "en" : undefined}>
+        <div>
           <Fragment set:html={body} />
         </div>
       )}

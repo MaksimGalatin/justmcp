@@ -8,7 +8,7 @@ import { FETCH_DOCKER, FETCH_PIP, FETCH_PYTHON, FETCH_UVX } from "../src/content
 import { SONGWRITER_LEAD, SONGWRITER_URL } from "../src/content/songwriter.ts";
 import { TAVILY_DOC_TOOLS, TAVILY_LOCAL, TAVILY_REMOTE, TAVILY_REMOTE_COMMANDS } from "../src/content/tavily-page.ts";
 import { worktreeSkillLead } from "../src/content/worktree-skill.ts";
-import { skillOutline } from "../src/lib/skill-md.ts";
+import { skillDocumentIsEnglish, skillOutline } from "../src/lib/skill-md.ts";
 import { alternatesFor } from "../src/lib/seo.ts";
 import { serverPageLead, skillPageDescription, skillPageLead } from "../src/lib/titles.ts";
 
@@ -82,7 +82,22 @@ test("git worktree English answer comes from the skill and hreflang points at it
   assert.equal(fallback, english);
   assert.equal(alts.some((item) => item.hreflang === "zh-Hans" && item.href.endsWith("/zh/skills/using-git-worktrees/")), true);
   const view = readFileSync(new URL("../src/views/SkillDetail.astro", import.meta.url), "utf8");
-  assert.match(view, /embedEnglishDoc = !\(zh && \(reactPage \|\| Boolean\(worktree\)\)\)/);
+  assert.match(view, /embedEnglishDoc = !\(zh && skillDocumentIsEnglish\(markdown\)\)/);
+  assert.match(view, /skill\.source_url/);
+  assert.match(view, /skillDetailPath\("en", skill\.slug\)/);
+  assert.doesNotMatch(view, /lang=\{zh \? "en"/);
+  for (const slug of ["expo-native-ui", "spec-driven-development", "browser-testing-with-devtools"]) {
+    const alts = alternatesFor(`/skills/${slug}/`, true);
+    const english = alts.find((item) => item.hreflang === "en")?.href;
+    assert.equal(alts.find((item) => item.hreflang === "x-default")?.href, english);
+    assert.equal(english, `https://justmcp.openany.si/skills/${slug}/`);
+    const markdown = readFileSync(new URL(`../src/data/skill-docs/${slug}.md`, import.meta.url), "utf8");
+    assert.equal(skillDocumentIsEnglish(markdown), true, slug);
+  }
+  for (const slug of ["visionengine-bgm", "lark-base", "lark-doc", "visionengine"]) {
+    const markdown = readFileSync(new URL(`../src/data/skill-docs/${slug}.md`, import.meta.url), "utf8");
+    assert.equal(skillDocumentIsEnglish(markdown), false, slug);
+  }
   assert.equal(banned.test(`${en} ${zh}`), false);
 });
 

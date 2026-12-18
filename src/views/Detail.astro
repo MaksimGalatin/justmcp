@@ -112,7 +112,65 @@ const tavilyFaqs =
         },
       ]
     : [];
-const extraFaqs = [...fetchFaqs, ...tavilyFaqs];
+const clipFaqs =
+  server.owner === "j-acks0n" && server.slug === "mcp"
+    ? [
+        {
+          q: zh ? "Clip Studio MCP 连的是什么？" : "What does Clip Studio MCP connect to?",
+          a: zh
+            ? "托管地址是 https://clipstudio.ai/api/mcp。README 写的传输是 Streamable HTTP。仓库是连接器清单，没有需要克隆运行的服务器。它使用与 clipstudio.ai 同一套方案上的公开产品：Video Lab、Topic Shorts、Talking Shorts、Ad Studio、Last Frame、Image Lab、Audio Lab、Story、Ad Lab、资料库和免费工具。"
+            : "The hosted endpoint is https://clipstudio.ai/api/mcp. The README says the transport is Streamable HTTP, and that this repo is a connector listing with nothing to clone and run. It uses the public Clip Studio products on the same plan as clipstudio.ai: Video Lab, Topic Shorts, Talking Shorts, Ad Studio, Last Frame, Image Lab, Audio Lab, Story, Ad Lab, the library, and free tools.",
+        },
+        {
+          q: zh ? "这是 Clip Studio Paint 吗？" : "Does this page cover Clip Studio Paint?",
+          a: zh
+            ? "README 和注册表记录 ai.clipstudio/mcp 1.0.0 都没有提到 Clip Studio Paint。它们写的是 clipstudio.ai。"
+            : "The README and registry record ai.clipstudio/mcp 1.0.0 do not mention Clip Studio Paint. They describe clipstudio.ai.",
+        },
+        {
+          q: zh ? "怎么登录？" : "How does sign-in work?",
+          a: zh
+            ? "README 说 OAuth client id 留空。未登录的请求，包括 initialize 和 tools/list，返回 HTTP 401。用 Clip Studio 账号登录并批准。令牌留在客户端。本条目没有列出密钥。"
+            : "The README says to leave the OAuth client id empty. Unauthenticated requests, including initialize and tools/list, return HTTP 401. You sign in with the Clip Studio account and Approve. Tokens stay on the client. This listing does not name a secret.",
+        },
+        {
+          q: zh ? "报价超出额度会怎样？" : "What happens when a quote is not covered?",
+          a: zh
+            ? "README 说 quote 工具不会生成。如果本月生成额度盖不住报价，工具返回 HTTP 402，带 requiredCredits 和 availableCredits。create_checkout_url 返回 Stripe Checkout 地址，不接收卡数据。"
+            : "The README says quote tools do not generate. If the monthly generation allowance cannot cover the quote, the tool returns HTTP 402 with requiredCredits and availableCredits. create_checkout_url returns a Stripe Checkout URL and does not take card data.",
+        },
+      ]
+    : [];
+const affiliateFaqs =
+  server.owner === "bobberrisford" && server.slug === "affiliate-networks-mcp"
+    ? [
+        {
+          q: zh ? "这一页的联盟 MCP 是什么？" : "What is the affiliate MCP server on this page?",
+          a: zh
+            ? "Affiliate Networks MCP，npm 包 affiliate-networks-mcp，注册表名称 ai.agenticaffiliate/affiliate-networks-mcp，版本 0.19.0。README 说它给发布者，以及运营项目的品牌或代理机构，报告联盟数据。许可是 MIT。JustMCP 没有运行过它。"
+            : "Affiliate Networks MCP, npm package affiliate-networks-mcp, registry name ai.agenticaffiliate/affiliate-networks-mcp version 0.19.0. The README says it reports affiliate data for publishers and for brands or agencies that run programmes. The license is MIT. JustMCP has not run it.",
+        },
+        {
+          q: zh ? "怎么安装？" : "How is it installed?",
+          a: zh
+            ? `本条目使用 stdio：${command}。README 的技术路径需要 Node.js 20 或更新版本，并从 npx affiliate-networks-mcp setup 开始。密钥放在 ~/.affiliate-mcp/.env。`
+            : `This listing uses stdio: ${command}. The README's technical track needs Node.js 20 or newer and starts with npx affiliate-networks-mcp setup. Keys are stored in ~/.affiliate-mcp/.env.`,
+        },
+        {
+          q: zh ? "桌面扩展能配置哪些网络？" : "Which networks does the desktop extension set up?",
+          a: zh
+            ? "README 说 Claude Desktop 扩展为 Awin、CJ、Impact 和 Partnerize 提供设置字段。其他适配器用 ~/.affiliate-mcp/.env。大多数适配器是实验性的。"
+            : "The README says the Claude Desktop extension offers setup fields for Awin, CJ, Impact, and Partnerize. Other adapters use ~/.affiliate-mcp/.env. Most adapters are experimental.",
+        },
+        {
+          q: zh ? "注册表里有远程地址吗？" : "Is there a remote URL in the registry?",
+          a: zh
+            ? "注册表 0.19.0 还列出了 https://mcp.agenticaffiliate.ai/mcp。本条目的安装块是 stdio 上的 npm 包，不是那个远程地址。"
+            : "Version 0.19.0 of the registry record also lists https://mcp.agenticaffiliate.ai/mcp. This listing's install block is the npm package over stdio.",
+        },
+      ]
+    : [];
+const extraFaqs = [...fetchFaqs, ...tavilyFaqs, ...clipFaqs, ...affiliateFaqs];
 const ownFaqs = (server.faq || [])
   .filter((item) => item?.q && item?.a)
   .map((item) => ({

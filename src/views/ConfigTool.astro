@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { allListings } from "../lib/load.ts";
 import { compactJsonLd, faqJsonLd, softwareAppJsonLd } from "../lib/jsonld.ts";
 import { absolute, alternatesFor, canonicalFor, switchHref } from "../lib/seo.ts";
-import { withLocale } from "../lib/paths.ts";
+import { submitDirectoriesPath, withLocale } from "../lib/paths.ts";
 import type { Locale } from "../site.config.ts";
 
 interface Props {
@@ -76,6 +76,11 @@ const faqs = [
   </style>
   <h1>{zh ? "MCP 配置生成器" : "MCP config generator"}</h1>
   <p class="lede">{zh ? "选择目录里的一台服务器和一个客户端。输出是条目里的安装字段，不是一次连接测试。" : "Pick a server from the directory and a client. The output is the listing's install fields, not a connection test."}</p>
+  <p>
+    <a href={withLocale(locale, "/what-is-mcp/")}>{zh ? "什么是 MCP 服务器" : "What is an MCP server?"}</a>
+    {" · "}
+    <a href={submitDirectoriesPath()}>{zh ? "去哪提交 MCP（英文）" : "Where to submit an MCP server"}</a>
+  </p>
   <form class="panel" id="config-form">
     <p>
       <label for="server-q">{zh ? "服务器" : "Server"}</label>
