@@ -1,0 +1,28 @@
+{
+  "name": "AIfa Memory",
+  "repo": "https://github.com/MaksimGalatin/aifa-memory-mcp",
+  "summary_en": "Hosted encrypted memory for AI agents over Streamable HTTP: 20 tools for Claude, Cursor, VS Code and Windsurf.",
+  "description_en": "AIfa Memory 2.3.0 is a hosted MCP server at https://aifa.works/api/mcp. One account keeps one memory across Claude, Cursor, VS Code and Windsurf. Secrets are masked and requests to reveal them are refused, recalled text is returned as data rather than orders, and each record is encrypted with its own key, with Arweave anchoring on paid plans. Memory can be exported to Markdown. Memory-only keys block billing and payout tools for untrusted agents.",
+  "categories": [
+    "productivity",
+    "research-knowledge"
+  ],
+  "tasks": [
+    "agent memory",
+    "shared memory",
+    "memory export"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://aifa.works/api/mcp"
+  },
+  "limits_en": [
+    "Requires a personal key from https://aifa.works/mcp sent as Authorization: Bearer.",
+    "Permanent Arweave storage is available on paid plans only."
+  ],
+  "license": "MIT",
+  "registry_name": "works.aifa/aifa-memory",
+  "docs_url": "https://aifa.works/mcp",
+  "status": "active",
+  "added": "2026-12-18"
+}
