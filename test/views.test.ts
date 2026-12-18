@@ -152,6 +152,58 @@ test("GET returns stored counts and zero for a known listing with no row", async
   });
 });
 
+function failingDb(mode: "schema" | "query"): ViewsDb {
+  return {
+    prepare(statement) {
+      const exec = {
+        bind() {
+          return this;
+        },
+        async run() {
+          if (mode === "schema" || statement.startsWith("INSERT")) throw new Error("d1 down");
+        },
+        async all() {
+          throw new Error("d1 down");
+        },
+      };
+      return exec;
+    },
+  };
+}
+
+test("D1 failures return zero counts or 204 instead of 500", async () => {
+  resetSchemaCache();
+  const get = await handleViews(
+    new Request("https://justmcp.openany.si/api/views?ids=siopenany/example-mcp,microsoft/playwright-mcp"),
+    { VIEWS_DB: failingDb("query") },
+    allow,
+  );
+  assert.equal(get.status, 200);
+  const body = (await get.json()) as { counts: Record<string, number> };
+  assert.deepEqual(body.counts, { "siopenany/example-mcp": 0, "microsoft/playwright-mcp": 0 });
+
+  resetSchemaCache();
+  const post = await handleViews(
+    new Request("https://justmcp.openany.si/api/views/siopenany/example-mcp", {
+      method: "POST",
+      headers: { "user-agent": "Mozilla/5.0 Chrome/120.0.0.0" },
+    }),
+    { VIEWS_DB: failingDb("schema") },
+    allow,
+  );
+  assert.equal(post.status, 204);
+
+  const unknown = await handleViews(
+    new Request("https://justmcp.openany.si/api/views/nope/missing", {
+      method: "POST",
+      headers: { "user-agent": "Mozilla/5.0 Chrome/120.0.0.0" },
+    }),
+    { VIEWS_DB: failingDb("schema") },
+    allow,
+  );
+  assert.equal(unknown.status, 404);
+});
+
 test("missing D1 binding does not invent counts", async () => {
   const response = await handleViews(
     new Request("https://justmcp.openany.si/api/views?ids=siopenany/example-mcp"),
