@@ -1,6 +1,7 @@
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { checkInternalLinks } from "./check-internal-links.mjs";
 import { writeMcpCatalog } from "./lib/mcp-catalog.mjs";
 import { ROOT, walkListings } from "./lib/rules.mjs";
 
@@ -159,6 +160,36 @@ const listingIds = walkListings()
   .map((item) => `${item.owner}/${item.slug}`)
   .sort();
 fs.writeFileSync(path.join(ROOT, "worker/listing-ids.json"), `${JSON.stringify(listingIds)}\n`);
+
+function builtServerIds(root) {
+  const ids = [];
+  if (!fs.existsSync(root)) return ids;
+  for (const owner of fs.readdirSync(root)) {
+    const ownerDir = path.join(root, owner);
+    if (!fs.statSync(ownerDir).isDirectory()) continue;
+    for (const slug of fs.readdirSync(ownerDir)) {
+      if (fs.existsSync(path.join(ownerDir, slug, "index.html"))) ids.push(`${owner}/${slug}`);
+    }
+  }
+  return ids;
+}
+
+const englishIds = new Set(builtServerIds(path.join(dist, "servers")));
+const chineseIds = new Set(builtServerIds(path.join(dist, "zh", "servers")));
+const noZhIds = [...englishIds].filter((id) => !chineseIds.has(id)).sort();
+fs.writeFileSync(path.join(ROOT, "worker/no-zh-servers.json"), `${JSON.stringify(noZhIds)}\n`);
+
+for (const file of ["favicon.ico", "favicon.svg", "apple-touch-icon.png"]) {
+  if (!fs.existsSync(path.join(dist, file))) throw new Error(`Missing static icon ${file}`);
+}
+
+const links = checkInternalLinks(dist);
+if (links.broken > 0) {
+  const sample = links.paths.slice(0, 8).join(", ");
+  throw new Error(
+    `Broken internal links: ${links.broken} (${links.unique} paths, ${links.zhServers} on /zh/servers/). ${sample}`,
+  );
+}
 
 const stats = {
   staticFiles: files,

@@ -7,8 +7,13 @@ export function withLocale(locale: Locale, path: string): string {
   return slashed;
 }
 
-export function serverPath(locale: Locale, server: { owner: string; slug: string }): string {
-  return withLocale(locale, `/servers/${server.owner}/${server.slug}/`);
+/** Zh server URLs exist only for listings with Chinese copy. Others stay on the English page. */
+export function serverPath(
+  locale: Locale,
+  server: { owner: string; slug: string; hasZh?: boolean },
+): string {
+  const shown: Locale = locale === "zh" && !server.hasZh ? "en" : locale;
+  return withLocale(shown, `/servers/${server.owner}/${server.slug}/`);
 }
 
 export function categoryPath(locale: Locale, slug: string): string {

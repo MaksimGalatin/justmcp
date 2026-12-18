@@ -120,15 +120,19 @@ export async function handleViews(request: Request, env: ViewsEnv, allow: Set<st
     const counts: Record<string, number> = {};
     for (const id of ids) counts[id] = 0;
     if (!ids.length || !env.VIEWS_DB) return json({ counts });
-    await ensureSchema(env.VIEWS_DB);
-    const placeholders = ids.map((_, index) => `?${index + 1}`).join(", ");
-    const rows = await env.VIEWS_DB.prepare(
-      `SELECT id, count FROM listing_views WHERE id IN (${placeholders})`,
-    )
-      .bind(...ids)
-      .all();
-    for (const row of rows.results || []) {
-      if (typeof row.count === "number" && ids.includes(row.id)) counts[row.id] = row.count;
+    try {
+      await ensureSchema(env.VIEWS_DB);
+      const placeholders = ids.map((_, index) => `?${index + 1}`).join(", ");
+      const rows = await env.VIEWS_DB.prepare(
+        `SELECT id, count FROM listing_views WHERE id IN (${placeholders})`,
+      )
+        .bind(...ids)
+        .all();
+      for (const row of rows.results || []) {
+        if (typeof row.count === "number" && ids.includes(row.id)) counts[row.id] = row.count;
+      }
+    } catch {
+      return json({ counts });
     }
     return json({ counts });
   }
@@ -147,13 +151,17 @@ export async function handleViews(request: Request, env: ViewsEnv, allow: Set<st
         headers: { "cache-control": "no-store" },
       });
     }
-    await ensureSchema(env.VIEWS_DB);
-    await env.VIEWS_DB.prepare(
-      `INSERT INTO listing_views (id, count) VALUES (?1, 1)
-       ON CONFLICT(id) DO UPDATE SET count = count + 1`,
-    )
-      .bind(id)
-      .run();
+    try {
+      await ensureSchema(env.VIEWS_DB);
+      await env.VIEWS_DB.prepare(
+        `INSERT INTO listing_views (id, count) VALUES (?1, 1)
+         ON CONFLICT(id) DO UPDATE SET count = count + 1`,
+      )
+        .bind(id)
+        .run();
+    } catch {
+      return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+    }
     return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
   }
 
