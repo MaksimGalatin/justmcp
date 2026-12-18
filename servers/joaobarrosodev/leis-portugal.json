@@ -1,0 +1,36 @@
+{
+  "name": "Leis de Portugal",
+  "name_zh": "葡萄牙法律",
+  "repo": "https://github.com/joaobarrosodev/leis-portugal",
+  "summary_en": "Search Portuguese and EU legislation from a local index over stdio.",
+  "summary_zh": "用本机索引通过 stdio 检索葡萄牙和欧盟法规。",
+  "description_en": "The README's MCP line runs mcp/servidor.py from a virtualenv and sets RAG_INDICE to a local index. The index can be downloaded; the statute collection does not have to be cloned for that path. JustMCP has not run this server.",
+  "description_zh": "README 的 MCP 命令用虚拟环境运行 mcp/servidor.py，并把 RAG_INDICE 指到本机索引。索引可以下载，走这条路径不必克隆全部法规文本。本目录没有运行过这个服务器。",
+  "categories": [
+    "research-knowledge"
+  ],
+  "tasks": [
+    "search Portuguese law",
+    "look up a statute article"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "python",
+    "args": [
+      "mcp/servidor.py"
+    ],
+    "env": [
+      {
+        "name": "RAG_INDICE",
+        "required": true,
+        "description": "Path to the local legislation index named in the README.",
+        "description_zh": "README 中本机法规索引的路径。"
+      }
+    ]
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/joaobarrosodev/leis-portugal",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-18"
+}

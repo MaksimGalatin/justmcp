@@ -1,0 +1,34 @@
+{
+  "name": "Nestbolt",
+  "name_zh": "Nestbolt",
+  "repo": "https://github.com/skulitom/Nestbolt",
+  "summary_en": "Nest SVG and DXF parts on a sheet and export the layout from a local MCP.",
+  "summary_zh": "用本机 MCP 把 SVG 和 DXF 零件排到板材上并导出。",
+  "description_en": "The README registers the v0.4.0 release binary as nestbolt-mcp over stdio. It reads and writes its working directory, or NESTBOLT_WORKSPACE when that variable is set. The browser app is a separate way to run the same nester. JustMCP has not run this server.",
+  "description_zh": "README 把 v0.4.0 发行版二进制 nestbolt-mcp 注册为 stdio 服务器。它读写工作目录；若设置了 NESTBOLT_WORKSPACE，则使用该目录。浏览器应用是同一套排样的另一条用法。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "nest parts on a sheet",
+    "export an SVG layout"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "nestbolt-mcp",
+    "args": [],
+    "env": [
+      {
+        "name": "NESTBOLT_WORKSPACE",
+        "required": false,
+        "description": "Directory the server may read and write. The README defaults to the working directory.",
+        "description_zh": "服务器可以读写的目录。README 默认是工作目录。"
+      }
+    ]
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/skulitom/Nestbolt",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-18"
+}

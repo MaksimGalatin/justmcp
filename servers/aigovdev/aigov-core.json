@@ -1,0 +1,29 @@
+{
+  "name": "AIGov Core",
+  "name_zh": "AIGov Core",
+  "repo": "https://github.com/AIGovDev/aigov-core",
+  "summary_en": "Check local AI governance evidence and request an audit-template approval.",
+  "summary_zh": "在本机检查 AI 治理证据，并申请审计模板的批准。",
+  "description_en": "The MCP README starts python3 mcp/aigov_mcp_server.py mcp-stdio from the repository root. A dry-run preview does not write. A real audit-template write needs a separate human approval. The license is AGPL-3.0. JustMCP has not run this server.",
+  "description_zh": "MCP README 在仓库根目录运行 python3 mcp/aigov_mcp_server.py mcp-stdio。演练预览不会写入。真正写出审计模板需要另一次人工批准。许可证是 AGPL-3.0。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "check governance evidence",
+    "request an audit approval"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "python3",
+    "args": [
+      "mcp/aigov_mcp_server.py",
+      "mcp-stdio"
+    ]
+  },
+  "license": "AGPL-3.0",
+  "docs_url": "https://github.com/AIGovDev/aigov-core",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-18"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "PackOpt",
+  "name_zh": "PackOpt",
+  "repo": "https://github.com/bittee/packopt-mcp",
+  "summary_en": "Pack boxes onto cartons or pallets and check a shipment against size rules.",
+  "summary_zh": "把货箱装到纸箱或托盘上，并按尺寸规则检查运单。",
+  "description_en": "server.json publishes a Streamable HTTP endpoint and no local package. The README's client blocks use that remote URL. A Bearer key is optional. Registry name xyz.packopt/packopt. JustMCP has not run this server.",
+  "description_zh": "server.json 发布的是 Streamable HTTP 端点，没有本地安装包。README 的客户端配置使用这个远程地址。Bearer 密钥可选。注册名是 xyz.packopt/packopt。本目录没有运行过这个服务器。",
+  "categories": [
+    "ecommerce-sourcing"
+  ],
+  "tasks": [
+    "pack cartons in 3D",
+    "check a freight size rule"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://packopt.xyz/mcp"
+  },
+  "registry_name": "xyz.packopt/packopt",
+  "license": "MIT",
+  "docs_url": "https://github.com/bittee/packopt-mcp",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-18"
+}

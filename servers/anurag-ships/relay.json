@@ -1,0 +1,26 @@
+{
+  "name": "Relay",
+  "name_zh": "Relay",
+  "repo": "https://github.com/anurag-ships/Relay",
+  "summary_en": "Create a form, share one link, and read the answers from a remote MCP.",
+  "summary_zh": "用远程 MCP 建表单、分享一个链接，并读回答。",
+  "description_en": "The README's hosted connector is the /mcp path on tryrelay.xyz, with OAuth sign-in. After a clone, npm run mcp starts the local stdio entry at src/mcp/stdio.ts. JustMCP has not run this server.",
+  "description_zh": "README 的托管连接器是 tryrelay.xyz 上的 /mcp，登录用 OAuth。克隆后 npm run mcp 会启动 src/mcp/stdio.ts 这个本地 stdio 入口。本目录没有运行过这个服务器。",
+  "categories": [
+    "productivity"
+  ],
+  "tasks": [
+    "create a form",
+    "read form answers",
+    "export answers as CSV"
+  ],
+  "transport": "streamable-http",
+  "install": {
+    "url": "https://tryrelay.xyz/mcp"
+  },
+  "license": "MIT",
+  "docs_url": "https://github.com/anurag-ships/Relay",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-18"
+}

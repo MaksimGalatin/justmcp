@@ -1,0 +1,36 @@
+{
+  "name": "Codex Bridge",
+  "name_zh": "Codex Bridge",
+  "repo": "https://github.com/yeyuhants-prog/codex-bridge",
+  "summary_en": "Send a local Codex CLI job from an Antigravity agent over a stdio MCP bridge.",
+  "summary_zh": "让 Antigravity 里的 Agent 通过 stdio MCP 调用本机 Codex CLI。",
+  "description_en": "The README clones this repo into the Antigravity plugins folder. mcp_config.json starts Node on server/mcp-server.js, with no npm install. It needs Node 18 or newer and a signed-in Codex CLI. JustMCP has not run this server.",
+  "description_zh": "README 把仓库克隆到 Antigravity 的插件目录。mcp_config.json 用 Node 启动 server/mcp-server.js，不需要 npm install。需要 Node 18 或更新版本，以及已登录的 Codex CLI。本目录没有运行过这个服务器。",
+  "categories": [
+    "developer-tools"
+  ],
+  "tasks": [
+    "start a Codex CLI job",
+    "resume a Codex session"
+  ],
+  "transport": "stdio",
+  "install": {
+    "command": "node",
+    "args": [
+      "server/mcp-server.js"
+    ]
+  },
+  "example_prompts": [
+    "Review the uncommitted Git changes and point out real bugs.",
+    "Split this data-cleaning job into milestones and have Codex run the scripts."
+  ],
+  "example_prompts_zh": [
+    "审查未提交的 Git 改动，并指出真实的错误。",
+    "把这次数据清理拆成里程碑，让 Codex 运行脚本。"
+  ],
+  "license": "MIT",
+  "docs_url": "https://github.com/yeyuhants-prog/codex-bridge",
+  "thin": true,
+  "status": "active",
+  "added": "2026-12-18"
+}
