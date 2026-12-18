@@ -1,0 +1,33 @@
+{
+  "name": "PADAM NOCTURNE",
+  "repo": "https://github.com/MaksimGalatin/padam-nocturne",
+  "summary_en": "Local agent memory in one SQLite file: owner review for agent writes, injected orders held, secrets masked before disk.",
+  "description_en": "PADAM NOCTURNE 0.9.6 is a local memory server for AI agents. Every write made in an agent's name passes the same owner review on every path (MCP, command line, device sync, relayed messages). Orders hidden in data are recognised in English, Russian, Spanish and Chinese and held for the owner. Secrets such as API keys and wallet phrases are masked before anything reaches disk, recalled text comes back fenced as data, and one record can be forgotten with a receipt. It also ingests PDF, DOCX, HTML and code while setting aside hidden text, syncs live with Obsidian, and includes a Solana payment gate that holds no wallet key.",
+  "categories": [
+    "developer-tools",
+    "research-knowledge"
+  ],
+  "tasks": [
+    "agent memory",
+    "prompt injection defense",
+    "secret masking",
+    "document memory"
+  ],
+  "transport": "stdio",
+  "install": {
+    "pypi": "padam-nocturne",
+    "command": "uvx",
+    "args": [
+      "padam-nocturne"
+    ]
+  },
+  "limits_en": [
+    "A plain `padam remember` is the owner's word; if an agent has your shell, set PADAM_STRICT=1.",
+    "Order recognition is pattern-based and is a help, not a guarantee."
+  ],
+  "license": "LicenseRef-PADAM-1.2",
+  "registry_name": "io.github.MaksimGalatin/padam-nocturne",
+  "docs_url": "https://aifa.works/nocturne",
+  "status": "active",
+  "added": "2026-12-18"
+}
